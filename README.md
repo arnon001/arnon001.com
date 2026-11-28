@@ -1,6 +1,6 @@
 # Arnon Hacohen — portfolio
 
-A CRT / arcade-themed personal portfolio. Static site, no framework: **Vite + vanilla TypeScript**, one accent color (phosphor green), English / Hebrew with full RTL, and all copy living in a single JSON file.
+A CRT / arcade-themed personal portfolio. Static site, no framework: **Vite + vanilla TypeScript**, one accent color (arcade red), English / Hebrew with full RTL, and all copy living in a single JSON file.
 
 Content is rendered into the HTML **at build time**, so the page is fully readable by crawlers and paints with JavaScript disabled. The browser re-uses the same renderer only for the EN↔HE switch.
 
@@ -35,6 +35,8 @@ Node 20.19+ or 22.12+ (Vite 8). Developed on Node 24.
 - Plain strings (tech names, years, handles, URLs) are shared across languages.
 - `meta.url` is set to `https://arnon001.com/`. It drives the canonical link and the absolute Open Graph image URL (`https://arnon001.com/images/og.png`).
 - `meta.ogImage` is relative to `meta.url` (keep it that way so the OG URL resolves correctly if you later move the site to a subpath).
+- `hero.card.birthday` uses `YYYY-MM-DD` and drives the displayed birthday, current age and player level. Use `{age}` anywhere in translatable copy to insert the current age automatically.
+- The Level stat uses `"dynamic": "birthday"`: it reads the visitor's local date, shows 100% on 22 December and resets to 0% with a new level on 23 December.
 
 ### Add a project
 
@@ -171,8 +173,8 @@ The generated files are committed, so **CI and `npm run build` never need a brow
 
 ## Design & behaviour notes
 
-- **One accent** (`#4af626`) across the whole UI; the only other hue is a muted red reserved for form-validation errors. Neutrals are cool charcoals.
-- Ambient layers: pixel grid (scroll-parallax), drifting phosphor glow, film grain, CRT scanlines + a slow sweep, vignette. The **monitor button** in the header toggles the CRT filter; the **Konami code** (↑↑↓↓←→←→BA) toggles overdrive.
+- **One accent** (`#ff3b3b`) across the whole UI; warm black neutrals and pale red validation text complete the red/black palette.
+- Ambient layers: pixel grid (scroll-parallax), drifting red glow, film grain, CRT scanlines + a slow sweep, vignette. The **monitor button** in the header toggles the CRT filter; the **Konami code** (↑↑↓↓←→←→BA) toggles overdrive.
 - Fixed HUD with scroll-progress bar, scroll-spy nav, and a primary Contact action always reachable. Anchor jumps land just below the header.
 - Reveal-on-scroll via IntersectionObserver, staged hero entrance, sticky About column, hover feedback on every card/chip/link. All motion is disabled under `prefers-reduced-motion`.
 - RTL: logical properties throughout; Hebrew HUD labels switch off the pixel font (it has no Hebrew glyphs) and shadows/gradients mirror.

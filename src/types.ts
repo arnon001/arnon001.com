@@ -43,12 +43,15 @@ export interface Stat {
   label: L;
   value: string;
   fill: number;
+  dynamic?: 'birthday';
 }
 
 export interface HeroCard {
   title: L;
   handle: string;
   class: L;
+  birthday: string;
+  birthdayLabel: L;
   stats: Stat[];
   status: L;
 }

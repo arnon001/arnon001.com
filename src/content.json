@@ -5,8 +5,8 @@
       "he": "ארנון הכהן — מפתח Full Stack אוטודידקט"
     },
     "description": {
-      "en": "19, from Israel, self-taught full stack developer. I rebuild stuff I love — including bringing the browser game Ekoloko back online after five years.",
-      "he": "בן 19 מישראל, מפתח Full Stack אוטודידקט. אני בונה מחדש דברים שאני אוהב — כולל החזרת המשחק אקולוקו לפעילות אחרי חמש שנים."
+      "en": "{age}, from Israel, self-taught full stack developer. I rebuild stuff I love — including bringing the browser game Ekoloko back online after five years.",
+      "he": "בן {age} מישראל, מפתח Full Stack אוטודידקט. אני בונה מחדש דברים שאני אוהב — כולל החזרת המשחק אקולוקו לפעילות אחרי חמש שנים."
     },
     "url": "https://arnon001.com/",
     "ogImage": "images/og.png",
@@ -14,7 +14,7 @@
       "en": "Arnon Hacohen — developer portfolio, CRT terminal theme",
       "he": "ארנון הכהן — תיק עבודות למפתח, בעיצוב מסוף CRT"
     },
-    "themeColor": "#080b0e",
+    "themeColor": "#080606",
     "twitter": "@arnon001"
   },
   "ui": {
@@ -48,8 +48,8 @@
     "nameHe": "ארנון הכהן",
     "pitch": { "en": "I rebuild stuff I love.", "he": "אני בונה מחדש דברים שאני אוהב." },
     "lede": {
-      "en": "19, from Israel. I wrote my first game in Java at around 10 and never really stopped. These days I split my time between full stack work and dragging old games back from the dead.",
-      "he": "בן 19, מישראל. כתבתי את המשחק הראשון שלי ב-Java בגיל 10 בערך, ומאז לא באמת עצרתי. היום אני מחלק את הזמן בין עבודת Full Stack לבין החזרת משחקים ישנים לחיים."
+      "en": "{age}, from Israel. I wrote my first game in Java at around 10 and never really stopped. These days I split my time between full stack work and dragging old games back from the dead.",
+      "he": "בן {age}, מישראל. כתבתי את המשחק הראשון שלי ב-Java בגיל 10 בערך, ומאז לא באמת עצרתי. היום אני מחלק את הזמן בין עבודת Full Stack לבין החזרת משחקים ישנים לחיים."
     },
     "primaryCta": { "en": "Press start", "he": "התחל משחק" },
     "secondaryCta": { "en": "Get in touch", "he": "דבר איתי" },
@@ -57,8 +57,10 @@
       "title": { "en": "Player card", "he": "כרטיס שחקן" },
       "handle": "arnon001",
       "class": { "en": "Full stack developer", "he": "מפתח Full Stack" },
+      "birthday": "2006-12-23",
+      "birthdayLabel": { "en": "Born", "he": "נולד" },
       "stats": [
-        { "label": { "en": "Level", "he": "רמה" }, "value": "19", "fill": 63 },
+        { "label": { "en": "Level", "he": "רמה" }, "value": "19", "fill": 0, "dynamic": "birthday" },
         { "label": { "en": "Server", "he": "שרת" }, "value": "IL", "fill": 100 },
         { "label": { "en": "Grind", "he": "ותק" }, "value": "9 yrs", "fill": 90 },
         { "label": { "en": "Stack", "he": "סטאק" }, "value": "TS/Node", "fill": 85 }
@@ -72,8 +74,8 @@
     "kicker": { "en": "How I got here", "he": "איך הגעתי לפה" },
     "paragraphs": [
       {
-        "en": "I'm Arnon, 19, from Israel. I got into coding by accident — around 10 I built my first game in Java, mostly because I wanted to make the things I was playing. That turned into a habit I never dropped.",
-        "he": "אני ארנון, בן 19, מישראל. הגעתי לתכנות בטעות — בגיל 10 בערך בניתי את המשחק הראשון שלי ב-Java, בעיקר כי רציתי ליצור את הדברים ששיחקתי בהם. זה הפך להרגל שמעולם לא זנחתי."
+        "en": "I'm Arnon, {age}, from Israel. I got into coding by accident — around 10 I built my first game in Java, mostly because I wanted to make the things I was playing. That turned into a habit I never dropped.",
+        "he": "אני ארנון, בן {age}, מישראל. הגעתי לתכנות בטעות — בגיל 10 בערך בניתי את המשחק הראשון שלי ב-Java, בעיקר כי רציתי ליצור את הדברים ששיחקתי בהם. זה הפך להרגל שמעולם לא זנחתי."
       },
       {
         "en": "I'm self-taught, which means I learn by shipping: pick something I care about, break it, read the source, rebuild it. I love PC games, and a lot of my work starts as \"this should exist again\".",
@@ -95,7 +97,7 @@
       "lines": [
         {
           "cmd": "whoami",
-          "out": { "en": "self-taught full stack dev, 19, IL", "he": "מפתח Full Stack אוטודידקט, בן 19, ישראל" }
+          "out": { "en": "self-taught full stack dev, {age}, IL", "he": "מפתח Full Stack אוטודידקט, בן {age}, ישראל" }
         },
         {
           "cmd": "cat stack.txt",
@@ -119,7 +121,7 @@
         "title": { "en": "Ekoloko Rewritten", "he": "אקולוקו — בנייה מחדש" },
         "tagline": { "en": "Bringing a dead MMO back online", "he": "מחזירים MMO כבוי לפעילות" },
         "status": { "en": "In progress", "he": "בעבודה" },
-        "year": "2025 — now",
+        "year": "2024 — 2026",
         "summary": {
           "en": "I help rebuild the server side of Ekoloko so the game can return after more than five years offline.",
           "he": "אני עוזר לבנות מחדש את צד השרת של אקולוקו, כדי שהמשחק יחזור לפעילות אחרי יותר מחמש שנים שבהן היה כבוי."
@@ -151,8 +153,8 @@
         "index": "02",
         "title": { "en": "Flight Arcade", "he": "Flight Arcade" },
         "tagline": { "en": "A pocket arcade cabinet", "he": "מכונת ארקייד לכיס" },
-        "status": { "en": "Shipped", "he": "שוחרר" },
-        "year": "2025",
+        "status": { "en": "Developement", "he": "בפיתוח" },
+        "year": "2026",
         "summary": {
           "en": "A mobile arcade game collection — a Ball Blast-style shooter, a Subway Surfers-style runner and a set of mini games — shipped as an Android APK.",
           "he": "אוסף משחקי ארקייד למובייל — יריות בסגנון Ball Blast, ראנר בסגנון Subway Surfers ומשחקוני מיני — שיצא לאור כקובץ APK לאנדרואיד."
@@ -222,8 +224,8 @@
         "icon": "ball",
         "title": { "en": "Hapoel Jerusalem", "he": "הפועל ירושלים" },
         "text": {
-          "en": "Lifelong fan. Red and black, win or lose — and I still believe next season is ours.",
-          "he": "אוהד מגיל צעיר. אדום ושחור, בניצחון או בהפסד — ואני עדיין מאמין שהעונה הבאה שלנו."
+          "en": "Lifelong fan. Red and black, win or lose.",
+          "he": "אוהד מגיל צעיר. אדום ושחור, בניצחון או בהפסד."
         }
       },
       {
@@ -264,7 +266,7 @@
         "icon": "linkedin",
         "label": "LinkedIn",
         "value": "in/arnon-hacohen",
-        "url": "https://www.linkedin.com/in/arnon-hacohen-afrjf/"
+        "url": "https://www.linkedin.com/in/arnon-hacohen-b86798308/"
       }
     ],
     "form": {

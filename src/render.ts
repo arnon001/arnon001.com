@@ -15,6 +15,35 @@ export function esc(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+export interface BirthdayState {
+  level: number;
+  progress: number;
+}
+
+const MILLISECONDS_PER_DAY = 86_400_000;
+
+export function birthdayState(birthday: string, now = new Date()): BirthdayState {
+  const birth = new Date(`${birthday}T00:00:00`);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dayNumber = (year: number, month: number, day: number) =>
+    Date.UTC(year, month, day) / MILLISECONDS_PER_DAY;
+  const currentDay = dayNumber(today.getFullYear(), today.getMonth(), today.getDate());
+  const birthdayThisYear = dayNumber(today.getFullYear(), birth.getMonth(), birth.getDate());
+  const cycleYear = currentDay >= birthdayThisYear ? today.getFullYear() : today.getFullYear() - 1;
+  const start = dayNumber(cycleYear, birth.getMonth(), birth.getDate());
+  const end = dayNumber(cycleYear + 1, birth.getMonth(), birth.getDate());
+  const progress = Math.round(((currentDay - start) / (end - start)) * 100);
+  return { level: cycleYear - birth.getFullYear(), progress: Math.max(0, Math.min(100, progress)) };
+}
+
+function textWithAge(value: L, lang: Lang, age: number): string {
+  return t(value, lang).replace(/\{age\}/g, String(age));
+}
+
+function formatBirthday(birthday: string): string {
+  return birthday.split('-').reverse().join('.');
+}
+
 const PATHS: Record<string, string> = {
   mail: '<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6.5 12 13l9-6.5"/>',
   github:
@@ -127,13 +156,14 @@ function header(c: Content, lang: Lang): string {
 function hero(c: Content, lang: Lang): string {
   const h = c.hero;
   const name = lang === 'he' ? h.nameHe : h.name;
+  const player = birthdayState(h.card.birthday);
   return `<section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hud-label"><span class="led" aria-hidden="true"></span>${esc(t(h.eyebrow, lang))}</p>
           <h1 class="hero-name" id="hero-title">${esc(name)}</h1>
           <p class="hero-pitch">${esc(t(h.pitch, lang))}<span class="caret" aria-hidden="true"></span></p>
-          <p class="hero-lede">${esc(t(h.lede, lang))}</p>
+          <p class="hero-lede">${esc(textWithAge(h.lede, lang, player.level))}</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects"><span class="btn-play" aria-hidden="true">▶</span>${esc(t(h.primaryCta, lang))}</a>
             <a class="btn btn-ghost" href="#contact">${esc(t(h.secondaryCta, lang))}${icon('arrow')}</a>
@@ -146,18 +176,22 @@ function hero(c: Content, lang: Lang): string {
           </div>
           <div class="card-avatar">
             <img src="images/avatar.svg" alt="" width="160" height="160" decoding="async">
-            <span class="card-level hud-label" aria-hidden="true">LV.19</span>
+            <span class="card-level hud-label" aria-hidden="true">LV.${player.level}</span>
           </div>
           <p class="card-class">${esc(t(h.card.class, lang))}</p>
+          <p class="card-birthday"><span>${esc(t(h.card.birthdayLabel, lang))}</span><time datetime="${esc(h.card.birthday)}">${esc(formatBirthday(h.card.birthday))}</time></p>
           <ul class="stats">
             ${h.card.stats
-              .map(
-                (s) => `<li>
+              .map((s) => {
+                const dynamic = s.dynamic === 'birthday';
+                const value = dynamic ? `${player.level} · ${player.progress}%` : s.value;
+                const fill = dynamic ? player.progress : s.fill;
+                return `<li${dynamic ? ' class="stat-level"' : ''}>
               <span class="stat-label">${esc(t(s.label, lang))}</span>
-              <span class="stat-bar" role="img" aria-label="${esc(t(s.label, lang))}: ${esc(s.value)}"><i style="--fill:${Math.max(0, Math.min(100, s.fill))}%"></i></span>
-              <span class="stat-value">${esc(s.value)}</span>
-            </li>`,
-              )
+              <span class="stat-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-label="${esc(t(s.label, lang))}: ${esc(value)}"${dynamic ? ` data-level-progress="${player.progress}"` : ''}><i style="--fill:${Math.max(0, Math.min(100, fill))}%"></i></span>
+              <span class="stat-value">${esc(value)}</span>
+            </li>`;
+              })
               .join('\n            ')}
           </ul>
           <p class="card-status"><span class="pulse" aria-hidden="true"></span>${esc(t(h.card.status, lang))}</p>
@@ -170,11 +204,12 @@ function hero(c: Content, lang: Lang): string {
 function about(c: Content, lang: Lang): string {
   const a = c.about;
   const term = a.terminal;
+  const age = birthdayState(c.hero.card.birthday).level;
   return `<section class="section" id="about" aria-labelledby="about-title">
       ${sectionHead('about', a.index, t(a.heading, lang), t(a.kicker, lang), t(c.ui.sectionLabel, lang))}
       <div class="about-grid">
         <div class="about-body">
-          ${a.paragraphs.map((p) => `<p class="reveal">${esc(t(p, lang))}</p>`).join('\n          ')}
+          ${a.paragraphs.map((p) => `<p class="reveal">${esc(textWithAge(p, lang, age))}</p>`).join('\n          ')}
         </div>
         <div class="about-side">
           <dl class="facts reveal">
@@ -190,7 +225,7 @@ function about(c: Content, lang: Lang): string {
           <div class="terminal reveal" aria-hidden="true">
             <div class="term-bar"><span class="term-leds"><i></i><i></i><i></i></span><span class="term-title">${esc(term.title)}</span></div>
             <pre class="term-body"><code>${term.lines
-              .map((line) => `<span class="term-cmd">$ ${esc(line.cmd)}</span>\n<span class="term-out">${esc(t(line.out, lang))}</span>`)
+              .map((line) => `<span class="term-cmd">$ ${esc(line.cmd)}</span>\n<span class="term-out">${esc(textWithAge(line.out, lang, age))}</span>`)
               .join('\n')}
 <span class="term-cmd">$ <span class="term-caret"></span></span></code></pre>
           </div>
@@ -329,7 +364,7 @@ export function renderPage(c: Content, lang: Lang): string {
 export function renderHead(c: Content, lang: Lang): string {
   const m = c.meta;
   const title = t(m.title, lang);
-  const description = t(m.description, lang);
+  const description = textWithAge(m.description, lang, birthdayState(c.hero.card.birthday).level);
   const image = new URL(m.ogImage, m.url).href;
   const imageAlt = t(m.ogImageAlt, lang);
   const person = {
@@ -340,6 +375,7 @@ export function renderHead(c: Content, lang: Lang): string {
     url: m.url,
     image,
     email: `mailto:${c.contact.email}`,
+    birthDate: c.hero.card.birthday,
     jobTitle: 'Self-taught Full Stack Developer',
     address: { '@type': 'PostalAddress', addressCountry: 'IL' },
     sameAs: c.contact.links.map((l) => l.url),

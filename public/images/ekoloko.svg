@@ -181,12 +181,12 @@
   <!-- player plate -->
   <g>
     <rect x="24" y="22" width="286" height="76" rx="12" fill="url(#panel)" stroke="#2c4a52" stroke-width="2"/>
-    <circle cx="66" cy="60" r="26" fill="#13262c" stroke="#4af626" stroke-width="2"/>
+    <circle cx="66" cy="60" r="26" fill="#13262c" stroke="#ff3b3b" stroke-width="2"/>
     <circle cx="66" cy="54" r="11" fill="#f0c39a"/>
     <path d="M48 78 Q66 62 84 78 Z" fill="#3f7fd6"/>
     <rect x="104" y="38" width="120" height="10" rx="5" fill="#dff5e6" opacity="0.85"/>
     <rect x="104" y="56" width="176" height="10" rx="5" fill="#1b2c33"/>
-    <rect x="104" y="56" width="132" height="10" rx="5" fill="#4af626"/>
+    <rect x="104" y="56" width="132" height="10" rx="5" fill="#ff3b3b"/>
     <rect x="104" y="72" width="176" height="8" rx="4" fill="#1b2c33"/>
     <rect x="104" y="72" width="96" height="8" rx="4" fill="#54c8e0"/>
   </g>
@@ -206,8 +206,8 @@
     <path d="M900 96 Q930 82 968 92" stroke="#e0cda1" stroke-width="5" fill="none"/>
     <circle cx="920" cy="80" r="4" fill="#ff8f6b"/>
     <circle cx="950" cy="98" r="4" fill="#6fd8e8"/>
-    <circle cx="934" cy="90" r="5" fill="#4af626"/>
-    <circle cx="934" cy="90" r="9" fill="none" stroke="#4af626" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="934" cy="90" r="5" fill="#ff3b3b"/>
+    <circle cx="934" cy="90" r="9" fill="none" stroke="#ff3b3b" stroke-width="1.5" opacity="0.6"/>
     <path d="M934 20 l6 12 h-12 z" fill="#8dff6a"/>
   </g>
 
@@ -218,7 +218,7 @@
     <rect x="842" y="210" width="144" height="7" rx="3.5" fill="#7d9aa3" opacity="0.7"/>
     <rect x="842" y="224" width="120" height="7" rx="3.5" fill="#7d9aa3" opacity="0.5"/>
     <rect x="842" y="244" width="144" height="8" rx="4" fill="#1b2c33"/>
-    <rect x="842" y="244" width="60" height="8" rx="4" fill="#4af626"/>
+    <rect x="842" y="244" width="60" height="8" rx="4" fill="#ff3b3b"/>
   </g>
 
   <!-- chat -->
@@ -236,7 +236,7 @@
     </g>
     <rect x="40" y="666" width="298" height="28" rx="8" fill="#0a1418" stroke="#2c4a52" stroke-width="1.5"/>
     <rect x="52" y="677" width="120" height="7" rx="3.5" fill="#4a656d"/>
-    <rect x="316" y="674" width="3" height="14" fill="#4af626">
+    <rect x="316" y="674" width="3" height="14" fill="#ff3b3b">
       <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
     </rect>
   </g>
@@ -254,7 +254,7 @@
       <use href="#slot" x="782" y="684"/><path d="M772 692 q10 -22 20 0 z" fill="#f6e7c9"/>
       <use href="#slot" x="842" y="684"/><rect x="833" y="675" width="18" height="18" rx="4" fill="#7d9aa3"/>
     </g>
-    <circle cx="542" cy="684" r="25" fill="none" stroke="#4af626" stroke-width="2.5"/>
+    <circle cx="542" cy="684" r="25" fill="none" stroke="#ff3b3b" stroke-width="2.5"/>
   </g>
 
   <!-- menu buttons -->

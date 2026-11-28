@@ -21,7 +21,7 @@ mkdirSync(imagesDir, { recursive: true });
 
 const PALETTE = {
   H: '#2b211c', h: '#3d2f26', S: '#e3ac86', s: '#c98f6b', E: '#14100e', M: '#a85f4a',
-  D: '#131c22', d: '#1e2c35', G: '#4af626', g: '#1f7a12', W: '#2a3d45', X: '#4af626',
+  D: '#131c22', d: '#1e2c35', G: '#ff3b3b', g: '#8f1717', W: '#2a3d45', X: '#ff3b3b',
 };
 
 function pixelsToRects(rows, cell, ox, oy) {
@@ -68,12 +68,12 @@ const MARK = ['.XXX.', 'X...X', 'X...X', 'XXXXX', 'X...X', 'X...X', 'X...X'];
 
 writeFileSync(
   join(publicDir, 'favicon.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="7" fill="#070a0c"/><rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#1f7a12" stroke-opacity="0.55"/><g shape-rendering="crispEdges">${pixelsToRects(MARK, 3, 8, 5)}</g></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="7" fill="#080606"/><rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#8f1717" stroke-opacity="0.55"/><g shape-rendering="crispEdges">${pixelsToRects(MARK, 3, 8, 5)}</g></svg>\n`,
 );
 
 writeFileSync(
   join(imagesDir, 'avatar.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><defs><radialGradient id="bg" cx="0.5" cy="0.38" r="0.62"><stop offset="0" stop-color="#123018"/><stop offset="1" stop-color="#070b0e"/></radialGradient></defs><rect width="160" height="160" fill="url(#bg)"/><g shape-rendering="crispEdges">${pixelsToRects(AVATAR, 8, 0, 0)}</g><rect width="160" height="160" fill="none" stroke="#1f7a12" stroke-opacity="0.4" stroke-width="2"/></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><defs><radialGradient id="bg" cx="0.5" cy="0.38" r="0.62"><stop offset="0" stop-color="#2a0d0d"/><stop offset="1" stop-color="#080606"/></radialGradient></defs><rect width="160" height="160" fill="url(#bg)"/><g shape-rendering="crispEdges">${pixelsToRects(AVATAR, 8, 0, 0)}</g><rect width="160" height="160" fill="none" stroke="#8f1717" stroke-opacity="0.4" stroke-width="2"/></svg>\n`,
 );
 
 console.log('wrote favicon.svg + images/avatar.svg');
